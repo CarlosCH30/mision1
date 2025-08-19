@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Ventas por Representante</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📊 Análisis de Ventas por Representante</h1>
+            <p class="subtitle">Evaluación del desempeño de 76 representantes de ventas</p>
+        </header>
+
+        <!-- Introducción general -->
+        <section class="intro-section">
+            <div class="intro-content">
+                <h2>📋 Introducción</h2>
+                <p>
+                    En este análisis se evaluó el desempeño de 72 representantes de ventas. A cada uno se le calculó su volumen total de ventas y se clasificó en una categoría de rendimiento (Alto, Medio o Bajo). Esta información permite identificar a los mejores vendedores y comprender cómo se distribuye el rendimiento en la organización.
+                </p>
+            </div>
+        </section>
+
+        <!-- Panel de estadísticas -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number" id="totalRepresentantes">72</div>
+                <div class="stat-label">Total Representantes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="ventasPromedio">0</div>
+                <div class="stat-label">Ventas Promedio</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="mejorVendedor">-</div>
+                <div class="stat-label">Mejor Vendedor</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalVentas">0</div>
+                <div class="stat-label">Total Ventas</div>
+            </div>
+        </section>
+
+        <!-- Gráfico de barras -->
+        <section class="chart-section">
+            <div class="chart-container">
+                <h3>📈 Comparación de Ventas por Representante</h3>
+                <div class="chart-description" id="descripcionGraficoBarras">
+                    El gráfico de barras muestra la comparación directa de ventas entre todos los representantes. Los valores decrecen conforme bajamos en el gráfico, lo que ayuda a visualizar las diferencias de desempeño.
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="ventasChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gráfico de rendimiento -->
+        <section class="chart-section">
+            <div class="chart-container">
+                <h3>🎯 Distribución por Nivel de Rendimiento</h3>
+                <div class="chart-description" id="descripcionGraficoRendimiento">
+                    En este gráfico se observa la distribución de los representantes según su rendimiento. Esto permite evaluar rápidamente el nivel de desempeño general del equipo.
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="rendimientoChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ranking de dispositivos más vendidos -->
+        <section class="chart-section">
+            <div class="chart-container">
+                <h3>📱 Ranking de Dispositivos Más Vendidos</h3>
+                <div class="chart-description">
+                    Este gráfico muestra los dispositivos móviles con mayor volumen de ventas. El BLU Advance 5.0 lidera el ranking con 95,000 unidades vendidas, seguido por el BLU Studio X8 con 92,000 unidades.
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="dispositivosChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de datos -->
+        <section class="table-section">
+            <div class="table-header">
+                <h3>📋 Tabla de Representantes</h3>
+                <p class="table-description">
+                    En la tabla siguiente se presentan los representantes ordenados por su volumen de ventas total, de mayor a menor. Esto permite identificar fácilmente quiénes alcanzaron los mayores logros en comparación con sus colegas.
+                </p>
+            </div>
+
+            <!-- Controles de la tabla -->
+            <div class="table-controls">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Buscar representante..." class="search-input">
+                    <div class="search-icon">🔍</div>
+                </div>
+                <div class="filter-container">
+                    <select id="rendimientoFilter" class="filter-select">
+                        <option value="">Todos los rendimientos</option>
+                        <option value="Alto">Alto</option>
+                        <option value="Medio">Medio</option>
+                        <option value="Bajo">Bajo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="dataTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="representante">Representante <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="totalVentas">Total Ventas <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="rendimiento">Rendimiento <span class="sort-icon">↕</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Conclusión -->
+        <section class="conclusion-section">
+            <div class="conclusion-content">
+                <h2>🎯 Conclusión</h2>
+                <p>
+                    Con este análisis es posible identificar no solo a los representantes más destacados en ventas, sino también entender cómo se reparte el rendimiento dentro del equipo. Esto sirve como base para reconocer a los mejores, apoyar a quienes tienen bajo rendimiento y tomar decisiones estratégicas en la gestión del equipo de ventas.
+                </p>
+            </div>
+        </section>
+
+        <!-- Opción para cargar archivo personalizado -->
+        <section class="upload-section">
+            <div class="upload-container">
+                <h3>📁 Cargar Datos Personalizados</h3>
+                <p>Si deseas analizar tus propios datos, puedes cargar un archivo Excel con el mismo formato.</p>
+                <label for="fileInput" class="file-input-label">
+                    <span>📁 Seleccionar archivo Excel</span>
+                </label>
+                <input type="file" id="fileInput" accept=".xlsx,.xls" style="display: none;">
+            </div>
+        </section>
+    </div>
+
+    <script src="datos_ejemplo.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
